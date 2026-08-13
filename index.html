@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Canopy - Grow your rank, not just your grade</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400..800&family=Manrope:wght@400..800&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <div class="container nav-content">
+            <a href="index.html" class="logo" aria-label="Canopy Home">
+                <svg class="logo-ring" viewBox="0 0 100 100" aria-hidden="true">
+                    <circle cx="50" cy="50" r="40" fill="none" stroke="var(--leaf-green)" stroke-width="8" />
+                    <circle cx="50" cy="50" r="25" fill="none" stroke="var(--amber)" stroke-width="8" />
+                </svg>
+                Canopy
+            </a>
+            <div class="nav-links">
+                <a href="index.html#how-it-works">How it Works</a>
+                <a href="index.html#quests">Quests</a>
+                <a href="leaderboard.html">Leaderboard</a>
+                <a href="login.html" class="btn btn-secondary" style="color:var(--cream); padding: 8px 24px;">Login</a>
+                <a href="signup.html" class="btn btn-primary">Start a Squad</a>
+            </div>
+            <button class="mobile-menu-btn" aria-label="Toggle navigation menu">☰</button>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <header class="hero" id="hero">
+        <div class="container hero-grid">
+            <div class="hero-content reveal">
+                <h1>Grow your rank, <br><span>not just your grade.</span></h1>
+                <p>Join thousands of students completing real-world eco-missions. Form a squad, earn XP, and watch your impact grow.</p>
+                <div class="hero-actions">
+                    <a href="signup.html" class="btn btn-primary">Create Your Squad</a>
+                    <a href="#how-it-works" class="btn btn-outline">Explore Missions</a>
+                </div>
+            </div>
+            
+            <div class="hero-visual reveal" style="transition-delay: 0.2s;">
+                <div class="growth-ring-wrapper main-ring">
+                    <svg class="growth-ring-svg" viewBox="0 0 200 200" width="100%" height="100%" aria-label="Growth Ring showing current XP and Level">
+                        <!-- Outer Ring (Level 3) -->
+                        <circle cx="100" cy="100" r="80" class="ring-bg" stroke-width="12" />
+                        <circle cx="100" cy="100" r="80" class="ring-fill level-3" stroke="var(--leaf-green)" stroke-width="12" stroke-dasharray="502" stroke-dashoffset="502" />
+                        
+                        <!-- Middle Ring (Level 2) -->
+                        <circle cx="100" cy="100" r="60" class="ring-bg" stroke-width="12" />
+                        <circle cx="100" cy="100" r="60" class="ring-fill level-2" stroke="var(--amber)" stroke-width="12" stroke-dasharray="377" stroke-dashoffset="377" />
+                        
+                        <!-- Inner Ring (Level 1) -->
+                        <circle cx="100" cy="100" r="40" class="ring-bg" stroke-width="12" />
+                        <circle cx="100" cy="100" r="40" class="ring-fill level-1" stroke="var(--coral)" stroke-width="12" stroke-dasharray="251" stroke-dashoffset="251" />
+                    </svg>
+                    <div class="hero-stats">
+                        <div class="level">42</div>
+                        <div class="xp">2,450 XP</div>
+                    </div>
+                </div>
+                
+                <div class="floating-badge b1">
+                    <div class="badge-icon bg-amber">⚡</div>
+                    Energy Saver
+                </div>
+                <div class="floating-badge b2">
+                    <div class="badge-icon bg-coral">♻️</div>
+                    Zero Waste
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- STATS TICKER -->
+    <section class="ticker-wrap" aria-label="Live impact statistics">
+        <div class="ticker-content" id="ticker-content">
+            <!-- Populated via JS to duplicate for infinite scroll -->
+            <div class="ticker-item">🌳 12,450 Trees Planted</div>
+            <div class="ticker-item" aria-hidden="true">•</div>
+            <div class="ticker-item">♻️ 50,200kg Waste Diverted</div>
+            <div class="ticker-item" aria-hidden="true">•</div>
+            <div class="ticker-item">⚡ 150MWh Energy Saved</div>
+            <div class="ticker-item" aria-hidden="true">•</div>
+            <div class="ticker-item">🎓 4,200 Squads Active</div>
+            <div class="ticker-item" aria-hidden="true">•</div>
+        </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="section-padding" id="how-it-works">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>From Classroom to Climate Action</h2>
+                <p>Real impact starts here. Gather your friends and level up together.</p>
+            </div>
+            
+            <div class="steps-grid">
+                <div class="step-card reveal" style="transition-delay: 0.1s;">
+                    <div class="step-num">1</div>
+                    <div class="step-icon">👋</div>
+                    <h3>Form a Squad</h3>
+                    <p>Invite your classmates, set up your team profile, and choose your school.</p>
+                </div>
+                <div class="step-card reveal" style="transition-delay: 0.2s;">
+                    <div class="step-num">2</div>
+                    <div class="step-icon">🎯</div>
+                    <h3>Pick a Mission</h3>
+                    <p>Choose from real-world environmental audits, planting drives, and campaigns.</p>
+                </div>
+                <div class="step-card reveal" style="transition-delay: 0.3s;">
+                    <div class="step-num">3</div>
+                    <div class="step-icon">📈</div>
+                    <h3>Grow Your Rings</h3>
+                    <p>Submit proof, earn XP, unlock badges, and climb the national leaderboard.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- QUEST BOARD -->
+    <section class="section-padding quests-section reveal" id="quests">
+        <div class="container">
+            <div class="section-header">
+                <h2>Active Mission Board</h2>
+                <p>Select your next challenge and start earning XP.</p>
+            </div>
+            
+            <div class="filter-tabs" role="tablist">
+                <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All Quests</button>
+                <button class="filter-btn" data-filter="waste" role="tab" aria-selected="false">Waste</button>
+                <button class="filter-btn" data-filter="energy" role="tab" aria-selected="false">Energy</button>
+                <button class="filter-btn" data-filter="biodiv" role="tab" aria-selected="false">Biodiversity</button>
+            </div>
+            
+            <div class="quest-grid">
+                <!-- Quest 1 -->
+                <div class="quest-card" data-category="waste" style="position: relative;">
+                    <div class="quest-tags">
+                        <span class="tag waste">Waste</span>
+                        <span class="quest-xp">★ 150 XP</span>
+                    </div>
+                    <h4><a href="quest-detail.html" class="stretched-link">Cafeteria Waste Audit</a></h4>
+                    <p>Conduct a 3-day audit of cafeteria bins. Segregate and weigh compostables vs landfill.</p>
+                    <div class="quest-progress-wrap">
+                        <svg class="mini-ring" viewBox="0 0 100 100" aria-hidden="true">
+                            <circle cx="50" cy="50" r="40" class="ring-bg" stroke-width="8" />
+                            <circle cx="50" cy="50" r="40" fill="none" stroke="var(--amber)" stroke-width="8" stroke-dasharray="251" stroke-dashoffset="60" stroke-linecap="round"/>
+                        </svg>
+                        <div class="progress-text">75% Complete by Squads</div>
+                    </div>
+                </div>
+                
+                <!-- Quest 2 -->
+                <div class="quest-card" data-category="energy" style="position: relative;">
+                    <div class="quest-tags">
+                        <span class="tag energy">Energy</span>
+                        <span class="quest-xp">★ 300 XP</span>
+                    </div>
+                    <h4><a href="quest-detail.html" class="stretched-link">Phantom Power Hunt</a></h4>
+                    <p>Identify and unplug electronics drawing standby power across 5 classrooms.</p>
+                    <div class="quest-progress-wrap">
+                        <svg class="mini-ring" viewBox="0 0 100 100" aria-hidden="true">
+                            <circle cx="50" cy="50" r="40" class="ring-bg" stroke-width="8" />
+                            <circle cx="50" cy="50" r="40" fill="none" stroke="var(--coral)" stroke-width="8" stroke-dasharray="251" stroke-dashoffset="150" stroke-linecap="round"/>
+                        </svg>
+                        <div class="progress-text">40% Complete by Squads</div>
+                    </div>
+                </div>
+                
+                <!-- Quest 3 -->
+                <div class="quest-card" data-category="biodiv" style="position: relative;">
+                    <div class="quest-tags">
+                        <span class="tag biodiv">Biodiversity</span>
+                        <span class="quest-xp">★ 500 XP</span>
+                    </div>
+                    <h4><a href="quest-detail.html" class="stretched-link">Native Pollinator Garden</a></h4>
+                    <p>Plant at least 10 native flowering species on school grounds. Requires photo proof over 2 weeks.</p>
+                    <div class="quest-progress-wrap">
+                        <svg class="mini-ring" viewBox="0 0 100 100" aria-hidden="true">
+                            <circle cx="50" cy="50" r="40" class="ring-bg" stroke-width="8" />
+                            <circle cx="50" cy="50" r="40" fill="none" stroke="var(--leaf-green)" stroke-width="8" stroke-dasharray="251" stroke-dashoffset="200" stroke-linecap="round"/>
+                        </svg>
+                        <div class="progress-text">20% Complete by Squads</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BENTO GRID -->
+    <section class="section-padding" id="features">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>Everything you need to lead</h2>
+            </div>
+            
+            <div class="bento-grid">
+                <!-- Large Item: Dashboard -->
+                <div class="bento-item bento-large reveal" style="background-color: var(--pine-green); color: white;">
+                    <h3 style="color: white;">Teacher Dashboard</h3>
+                    <p style="color: var(--cream);">Approve quest submissions, track school-wide impact, and integrate with curriculum standards.</p>
+                    <div class="bento-ui" style="background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);" aria-hidden="true">
+                        <div style="height: 10px; width: 40%; background: var(--bright-leaf); border-radius: 5px; margin-bottom: 12px;"></div>
+                        <div style="height: 10px; width: 70%; background: rgba(255,255,255,0.2); border-radius: 5px; margin-bottom: 24px;"></div>
+                        <div style="display: flex; gap: 8px;">
+                            <div style="height: 30px; width: 60px; background: var(--amber); border-radius: 15px;"></div>
+                            <div style="height: 30px; width: 60px; background: var(--coral); border-radius: 15px;"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Square: Leaderboards -->
+                <div class="bento-item reveal" style="transition-delay: 0.1s;">
+                    <h3>Leaderboards</h3>
+                    <p>Compete with other schools in your district or nationally.</p>
+                    <div class="bento-ui" aria-hidden="true">
+                        <div class="leaderboard-row">
+                            <span class="lb-rank">1</span>
+                            <span class="lb-name">EcoWarriors</span>
+                            <span class="lb-xp">9.4k</span>
+                        </div>
+                        <div class="leaderboard-row">
+                            <span class="lb-rank">2</span>
+                            <span class="lb-name">GreenLeaf HS</span>
+                            <span class="lb-xp">8.2k</span>
+                        </div>
+                        <div class="leaderboard-row">
+                            <span class="lb-rank">3</span>
+                            <span class="lb-name">Earth Squad</span>
+                            <span class="lb-xp">7.1k</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Square: Badges -->
+                <div class="bento-item reveal" style="transition-delay: 0.2s; background: var(--amber);">
+                    <h3 style="color: var(--pine-green);">Rare Badges</h3>
+                    <p style="color: var(--pine-green);">Unlock exclusive achievements for going above and beyond.</p>
+                    <div style="display: flex; gap: 12px; margin-top: 24px; justify-content: center; flex-wrap: wrap;" aria-hidden="true">
+                        <div style="width: 50px; height: 50px; background: white; border-radius: 50%; display: flex; align-items:center; justify-content: center; font-size: 1.5rem; box-shadow: var(--shadow-md);">🌱</div>
+                        <div style="width: 50px; height: 50px; background: white; border-radius: 50%; display: flex; align-items:center; justify-content: center; font-size: 1.5rem; box-shadow: var(--shadow-md);">💧</div>
+                        <div style="width: 50px; height: 50px; background: white; border-radius: 50%; display: flex; align-items:center; justify-content: center; font-size: 1.5rem; box-shadow: var(--shadow-md);">☀️</div>
+                    </div>
+                </div>
+
+                <!-- Wide: Analytics -->
+                <div class="bento-item bento-wide reveal" style="transition-delay: 0.3s;">
+                    <h3>Real-time Analytics</h3>
+                    <p>Watch your squad's Growth Rings expand as you complete missions. Visualize your true environmental impact dynamically.</p>
+                    <div style="position: absolute; right: 20px; bottom: 10px; width: 120px; opacity: 0.2;" aria-hidden="true">
+                         <svg viewBox="0 0 100 100">
+                            <circle cx="50" cy="50" r="40" fill="none" stroke="var(--leaf-green)" stroke-width="12" />
+                            <circle cx="50" cy="50" r="25" fill="none" stroke="var(--amber)" stroke-width="12" />
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- IMPACT METRICS -->
+    <section class="section-padding impact-section" id="impact">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>Our Collective Impact</h2>
+                <p style="color: #A0B2AC;">Numbers that prove student action matters.</p>
+            </div>
+            
+            <div class="counters-grid" id="counter-grid">
+                <div class="counter-item reveal">
+                    <div class="number" data-target="15200">0</div>
+                    <div class="label">Trees Planted</div>
+                </div>
+                <div class="counter-item reveal" style="transition-delay: 0.1s;">
+                    <div class="number" data-target="430">0</div>
+                    <div class="label">Tons CO₂ Offset</div>
+                </div>
+                <div class="counter-item reveal" style="transition-delay: 0.2s;">
+                    <div class="number" data-target="2.5">0</div>
+                    <div class="label">Million Gal Water Saved</div>
+                </div>
+                <div class="counter-item reveal" style="transition-delay: 0.3s;">
+                    <div class="number" data-target="850">0</div>
+                    <div class="label">Schools Onboarded</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STUDENT DASHBOARD MOCKUP -->
+    <section class="section-padding">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>Your Digital Basecamp</h2>
+                <p>Track progress, view your squad, and plan your next move.</p>
+            </div>
+            
+            <div class="mockup-container reveal">
+                <div class="browser-mockup" aria-label="Student Dashboard Interface Mockup">
+                    <div class="browser-header" aria-hidden="true">
+                        <div class="dot r"></div>
+                        <div class="dot y"></div>
+                        <div class="dot g"></div>
+                    </div>
+                    <div class="dashboard-body">
+                        <!-- Sidebar -->
+                        <div class="dash-sidebar">
+                            <div class="dash-avatar">
+                                <svg viewBox="0 0 150 150" aria-hidden="true">
+                                    <circle cx="75" cy="75" r="65" fill="none" stroke="var(--cream)" stroke-width="8" />
+                                    <circle cx="75" cy="75" r="65" fill="none" stroke="var(--leaf-green)" stroke-width="8" stroke-dasharray="408" stroke-dashoffset="100" stroke-linecap="round"/>
+                                </svg>
+                                <div class="avatar-emoji" aria-hidden="true">👩‍🔬</div>
+                            </div>
+                            <h3 style="margin-bottom: 4px;">Sarah J.</h3>
+                            <p style="color: #666; font-size: 0.9rem; margin-bottom: 16px;">Level 12 • Bio-Scout</p>
+                            <div style="font-family: var(--font-mono); font-weight: 700; color: var(--leaf-green); font-size: 1.2rem;">
+                                4,250 XP
+                            </div>
+                        </div>
+                        
+                        <!-- Main -->
+                        <div class="dash-main">
+                            <div class="panel">
+                                <h3>Recent Badges</h3>
+                                <div class="badge-grid" aria-hidden="true">
+                                    <div class="mini-badge">♻️</div>
+                                    <div class="mini-badge">🔋</div>
+                                    <div class="mini-badge" style="opacity: 0.4;">🔒</div>
+                                    <div class="mini-badge" style="opacity: 0.4;">🔒</div>
+                                </div>
+                            </div>
+                            <div class="panel">
+                                <h3>Squad Mini-Leaderboard</h3>
+                                <div style="margin-top: 16px;">
+                                    <div class="leaderboard-row">
+                                        <span class="lb-rank">1</span>
+                                        <span class="lb-name">Sarah J.</span>
+                                        <span class="lb-xp">4,250</span>
+                                    </div>
+                                    <div class="leaderboard-row">
+                                        <span class="lb-rank">2</span>
+                                        <span class="lb-name">Mike T.</span>
+                                        <span class="lb-xp">3,800</span>
+                                    </div>
+                                    <div class="leaderboard-row">
+                                        <span class="lb-rank">3</span>
+                                        <span class="lb-name">Elena R.</span>
+                                        <span class="lb-xp">3,120</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 40px;" class="reveal">
+                <a href="student-dashboard.html" class="btn btn-outline">View Full Dashboard</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIAL -->
+    <section class="section-padding" style="background: rgba(244, 163, 0, 0.05);">
+        <div class="container reveal">
+            <div class="testimonial-card">
+                <div class="quote-mark" aria-hidden="true">"</div>
+                <p class="testimonial-text">Canopy transformed our science class. My students are no longer just reading about the environment—they're actively competing to protect it. The Growth Rings visual makes their abstract impact feel incredibly real.</p>
+                <div class="testimonial-author">Mr. David Chen</div>
+                <div class="testimonial-role">AP Environmental Science Teacher, Oakridge High</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section reveal" id="cta">
+        <div class="container">
+            <h2>Ready to make an impact?</h2>
+            <p>Join thousands of students and teachers building a greener future, one mission at a time.</p>
+            <a href="signup.html" class="btn btn-primary">Start a Squad for Free</a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="logo footer-logo">
+                        <svg class="logo-ring" viewBox="0 0 100 100" style="width: 24px; height: 24px;" aria-hidden="true">
+                            <circle cx="50" cy="50" r="40" fill="none" stroke="var(--bright-leaf)" stroke-width="8" />
+                            <circle cx="50" cy="50" r="25" fill="none" stroke="var(--amber)" stroke-width="8" />
+                        </svg>
+                        Canopy
+                    </div>
+                    <p style="color: #A0B2AC; max-width: 300px; margin-top: 16px;">Gamified environmental education platform turning students into climate leaders.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Platform</h4>
+                    <ul>
+                        <li><a href="student-dashboard.html">Student Dashboard</a></li>
+                        <li><a href="teacher-dashboard.html">Teacher Dashboard</a></li>
+                        <li><a href="index.html#quests">Mission Library</a></li>
+                        <li><a href="leaderboard.html">Leaderboards</a></li>
+                        <li><a href="badges.html">Badges</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Impact Report</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">COPPA Compliance</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2024 Canopy Education Inc. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

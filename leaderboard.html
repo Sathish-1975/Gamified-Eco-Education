@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leaderboard - Canopy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400..800&family=Manrope:wght@400..800&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .leaderboard-header {
+            text-align: center;
+            padding: 80px 0 40px;
+        }
+        
+        .leaderboard-table {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            box-shadow: var(--shadow-sm);
+            max-width: 900px;
+            margin: 0 auto 80px;
+        }
+
+        .lb-header {
+            display: grid;
+            grid-template-columns: 80px 1fr 150px;
+            padding: 16px 24px;
+            border-bottom: 2px solid var(--cream);
+            font-weight: 700;
+            color: #666;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .lb-row {
+            display: grid;
+            grid-template-columns: 80px 1fr 150px;
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--cream);
+            align-items: center;
+            transition: background 0.2s;
+        }
+        
+        .lb-row:hover {
+            background: rgba(76, 175, 107, 0.05);
+        }
+
+        .lb-row.highlight {
+            background: rgba(244, 163, 0, 0.1);
+            border-left: 4px solid var(--amber);
+            border-radius: 4px;
+        }
+
+        .rank-col {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: var(--font-mono);
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--pine-green);
+        }
+
+        .rank-up { color: var(--leaf-green); font-size: 0.8rem; }
+        .rank-down { color: var(--coral); font-size: 0.8rem; }
+        .rank-same { color: #A0B2AC; font-size: 0.8rem; }
+
+        .squad-col {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        
+        .squad-info h3 {
+            font-size: 1.2rem;
+            margin-bottom: 4px;
+        }
+        
+        .squad-info p {
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        .xp-col {
+            text-align: right;
+            font-family: var(--font-mono);
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--leaf-green);
+        }
+
+        .top-3-podium {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            gap: 24px;
+            margin-bottom: 60px;
+        }
+
+        .podium-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: white;
+            padding: 24px;
+            border-radius: var(--radius-md) var(--radius-md) 0 0;
+            box-shadow: 0 -4px 10px rgba(0,0,0,0.05);
+            width: 200px;
+        }
+        
+        .podium-1 { height: 280px; z-index: 3; background: linear-gradient(to top, white, rgba(244, 163, 0, 0.1)); border: 2px solid var(--amber); border-bottom: none; }
+        .podium-2 { height: 230px; z-index: 2; border-top: 4px solid #C0C0C0; }
+        .podium-3 { height: 180px; z-index: 1; border-top: 4px solid #CD7F32; }
+
+        .podium-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: var(--cream);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2rem;
+            margin-bottom: 16px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        @media (max-width: 768px) {
+            .top-3-podium { display: none; }
+            .lb-header { display: none; }
+            .lb-row { 
+                grid-template-columns: 60px 1fr; 
+                grid-template-rows: auto auto; 
+                gap: 8px;
+            }
+            .xp-col { 
+                grid-column: 2; 
+                text-align: left; 
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <div class="container nav-content">
+            <a href="index.html" class="logo" aria-label="Canopy Home">
+                <svg class="logo-ring" viewBox="0 0 100 100" aria-hidden="true">
+                    <circle cx="50" cy="50" r="40" fill="none" stroke="var(--leaf-green)" stroke-width="8" />
+                    <circle cx="50" cy="50" r="25" fill="none" stroke="var(--amber)" stroke-width="8" />
+                </svg>
+                Canopy
+            </a>
+            <div class="nav-links">
+                <a href="student-dashboard.html">Dashboard</a>
+                <a href="index.html#quests">Quests</a>
+                <a href="leaderboard.html" class="text-leaf">Leaderboard</a>
+                <a href="#" class="btn btn-secondary" style="color:var(--cream); padding: 8px 24px;">Logout</a>
+            </div>
+            <button class="mobile-menu-btn" aria-label="Toggle navigation menu">☰</button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <header class="leaderboard-header reveal">
+            <h1>Global Leaderboard</h1>
+            <p>See how your squad stacks up against the rest of the world.</p>
+            
+            <div class="filter-tabs" style="margin-top: 32px;">
+                <button class="filter-btn active">Global</button>
+                <button class="filter-btn">My School</button>
+                <button class="filter-btn">10th Grade</button>
+            </div>
+        </header>
+
+        <!-- TOP 3 PODIUM -->
+        <div class="top-3-podium reveal" style="transition-delay: 0.1s;">
+            <!-- Rank 2 -->
+            <div class="podium-item podium-2">
+                <div class="podium-avatar">🌲</div>
+                <h3 style="font-size: 1.1rem; text-align: center; margin-bottom: 4px;">GreenLeaf HS</h3>
+                <p style="font-family: var(--font-mono); color: #666; font-size: 0.9rem;">12,450 XP</p>
+                <div style="margin-top: auto; font-family: var(--font-display); font-size: 3rem; color: #C0C0C0; line-height: 1;">2</div>
+            </div>
+            
+            <!-- Rank 1 -->
+            <div class="podium-item podium-1">
+                <div style="position: absolute; top: -30px; font-size: 2.5rem;">👑</div>
+                <div class="podium-avatar" style="border: 2px solid var(--amber);">⚡</div>
+                <h3 style="font-size: 1.3rem; text-align: center; margin-bottom: 4px; color: var(--pine-green);">EcoWarriors</h3>
+                <p style="font-family: var(--font-mono); color: var(--leaf-green); font-size: 1rem; font-weight: 700;">15,200 XP</p>
+                <div style="margin-top: auto; font-family: var(--font-display); font-size: 4rem; color: var(--amber); line-height: 1;">1</div>
+            </div>
+            
+            <!-- Rank 3 -->
+            <div class="podium-item podium-3">
+                <div class="podium-avatar">🌍</div>
+                <h3 style="font-size: 1.1rem; text-align: center; margin-bottom: 4px;">Earth Squad</h3>
+                <p style="font-family: var(--font-mono); color: #666; font-size: 0.9rem;">11,100 XP</p>
+                <div style="margin-top: auto; font-family: var(--font-display); font-size: 2.5rem; color: #CD7F32; line-height: 1;">3</div>
+            </div>
+        </div>
+
+        <!-- LEADERBOARD TABLE -->
+        <div class="leaderboard-table reveal" style="transition-delay: 0.2s;">
+            <div class="lb-header">
+                <div>Rank</div>
+                <div>Squad</div>
+                <div style="text-align: right;">Total XP</div>
+            </div>
+            
+            <div class="lb-row">
+                <div class="rank-col">
+                    <span>4</span>
+                    <span class="rank-up">▲ 2</span>
+                </div>
+                <div class="squad-col">
+                    <div style="width: 40px; height: 40px; background: var(--cream); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">♻️</div>
+                    <div class="squad-info">
+                        <h3>WasteNot</h3>
+                        <p>Lincoln High School</p>
+                    </div>
+                </div>
+                <div class="xp-col">10,800</div>
+            </div>
+            
+            <div class="lb-row">
+                <div class="rank-col">
+                    <span>5</span>
+                    <span class="rank-down">▼ 1</span>
+                </div>
+                <div class="squad-col">
+                    <div style="width: 40px; height: 40px; background: var(--cream); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">🌻</div>
+                    <div class="squad-info">
+                        <h3>Sunflowers</h3>
+                        <p>Westside Academy</p>
+                    </div>
+                </div>
+                <div class="xp-col">10,550</div>
+            </div>
+            
+            <!-- HIGHLIGHTED ROW (USER) -->
+            <div class="lb-row highlight">
+                <div class="rank-col">
+                    <span>42</span>
+                    <span class="rank-up">▲ 5</span>
+                </div>
+                <div class="squad-col">
+                    <div style="position: relative;">
+                        <svg class="growth-ring-wrapper" viewBox="0 0 100 100" style="width: 48px; height: 48px;">
+                            <circle cx="50" cy="50" r="40" class="ring-bg" stroke-width="8" />
+                            <circle cx="50" cy="50" r="40" class="ring-fill level-1" stroke="var(--leaf-green)" stroke-width="8" stroke-dasharray="251" stroke-dashoffset="100" stroke-linecap="round"/>
+                        </svg>
+                        <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 1rem;">👩‍🔬</div>
+                    </div>
+                    <div class="squad-info">
+                        <h3>Sarah's Squad <span style="font-size: 0.7rem; background: var(--amber); color: white; padding: 2px 6px; border-radius: 4px; margin-left: 8px;">YOU</span></h3>
+                        <p>Oakridge High</p>
+                    </div>
+                </div>
+                <div class="xp-col">4,250</div>
+            </div>
+            
+            <div class="lb-row">
+                <div class="rank-col">
+                    <span>43</span>
+                    <span class="rank-same">▬</span>
+                </div>
+                <div class="squad-col">
+                    <div style="width: 40px; height: 40px; background: var(--cream); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">🐦</div>
+                    <div class="squad-info">
+                        <h3>Bird Watchers</h3>
+                        <p>Oakridge High</p>
+                    </div>
+                </div>
+                <div class="xp-col">4,120</div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 32px;">
+                <button class="btn btn-outline">Load More Rankings</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-bottom" style="border:none;">
+                &copy; 2024 Canopy Education Inc. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Dashboard - Canopy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400..800&family=Manrope:wght@400..800&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .dashboard-layout {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 32px;
+            margin-top: 40px;
+            margin-bottom: 80px;
+        }
+
+        .panel {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 32px;
+        }
+        
+        .panel h2 {
+            font-size: 1.5rem;
+            margin-bottom: 24px;
+            border-bottom: 2px solid var(--cream);
+            padding-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .menu-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .menu-list a {
+            padding: 12px 16px;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .menu-list a:hover {
+            background: var(--cream);
+            color: var(--pine-green);
+        }
+        
+        .menu-list a.active {
+            background: var(--pine-green);
+            color: white;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 24px;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            text-align: center;
+            border: 2px solid transparent;
+            transition: all 0.2s;
+        }
+        
+        .stat-card:hover {
+            border-color: var(--leaf-green);
+            transform: translateY(-2px);
+        }
+        
+        .stat-card h3 {
+            font-size: 1rem;
+            color: #666;
+            margin-bottom: 8px;
+        }
+        
+        .stat-card .val {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--pine-green);
+            line-height: 1;
+        }
+
+        /* Submissions */
+        .submission-item {
+            border: 1px solid var(--cream);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            margin-bottom: 16px;
+            display: flex;
+            gap: 24px;
+            align-items: flex-start;
+        }
+        
+        .sub-img {
+            width: 120px;
+            height: 90px;
+            background: #eee;
+            border-radius: var(--radius-sm);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2rem;
+            flex-shrink: 0;
+            border: 1px solid #ddd;
+        }
+        
+        .sub-content {
+            flex-grow: 1;
+        }
+        
+        .sub-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+        
+        .sub-actions .btn {
+            padding: 8px 16px;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 992px) {
+            .dashboard-layout { grid-template-columns: 1fr; }
+            .stats-grid { grid-template-columns: 1fr; }
+            .submission-item { flex-direction: column; }
+            .sub-actions { flex-direction: row; width: 100%; justify-content: flex-start; }
+        }
+    </style>
+</head>
+<body style="background-color: #f8faf9;">
+
+    <!-- NAVIGATION -->
+    <nav>
+        <div class="container nav-content">
+            <a href="index.html" class="logo" aria-label="Canopy Home">
+                <svg class="logo-ring" viewBox="0 0 100 100" aria-hidden="true">
+                    <circle cx="50" cy="50" r="40" fill="none" stroke="var(--pine-green)" stroke-width="8" />
+                    <circle cx="50" cy="50" r="25" fill="none" stroke="var(--leaf-green)" stroke-width="8" />
+                </svg>
+                Canopy <span style="font-size: 1rem; color: #666; font-weight: 600; font-family: var(--font-body); margin-left: 8px; border-left: 2px solid #ccc; padding-left: 8px;">Educator</span>
+            </a>
+            <div class="nav-links">
+                <a href="#">Help Center</a>
+                <a href="#" class="btn btn-secondary" style="color:var(--cream); padding: 8px 24px;">Sign Out</a>
+            </div>
+            <button class="mobile-menu-btn" aria-label="Toggle navigation menu">☰</button>
+        </div>
+    </nav>
+
+    <div class="container dashboard-layout">
+        
+        <!-- SIDEBAR -->
+        <aside>
+            <div class="panel dash-sidebar reveal">
+                <h3 style="margin-bottom: 4px; font-size: 1.3rem;">Mr. David Chen</h3>
+                <p style="color: #666; font-size: 0.9rem; margin-bottom: 24px;">AP Env Science • Oakridge High</p>
+                
+                <div class="menu-list">
+                    <a href="#" class="active"><span>📊</span> Overview</a>
+                    <a href="#"><span>📥</span> Submissions <span style="background: var(--coral); color: white; padding: 2px 8px; border-radius: 12px; font-size: 0.8rem; margin-left: auto;">3</span></a>
+                    <a href="#"><span>🎯</span> Manage Quests</a>
+                    <a href="#"><span>👨‍🎓</span> Students & Squads</a>
+                    <a href="#"><span>⚙️</span> Class Settings</a>
+                </div>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main>
+            <!-- Stats -->
+            <div class="stats-grid reveal" style="transition-delay: 0.1s;">
+                <div class="stat-card">
+                    <h3>Total Class XP</h3>
+                    <div class="val text-leaf">42,500</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Quests Completed</h3>
+                    <div class="val">112</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Active Squads</h3>
+                    <div class="val text-amber">6</div>
+                </div>
+            </div>
+
+            <!-- Submissions -->
+            <div class="panel reveal" style="transition-delay: 0.2s;">
+                <h2>Pending Approvals <a href="#" style="font-size: 0.9rem; font-weight: 700; color: var(--leaf-green);">View All</a></h2>
+                
+                <div class="submission-item" id="sub-1">
+                    <div class="sub-img">🔌</div>
+                    <div class="sub-content">
+                        <div style="display: flex; gap: 8px; margin-bottom: 4px;">
+                            <span class="tag energy">Energy</span>
+                            <span style="font-weight: 700; color: var(--amber); font-size: 0.9rem;">+150 XP</span>
+                        </div>
+                        <h3 style="margin-bottom: 4px;">Phantom Power Hunt</h3>
+                        <p style="font-size: 0.9rem; color: #555; margin-bottom: 8px;"><strong>Submitted by:</strong> EcoWarriors (Sarah J.)</p>
+                        <p style="font-size: 0.9rem; background: var(--cream); padding: 8px; border-radius: 4px; font-style: italic;">"We found 12 computers left in standby mode and unplugged all the smartboards over the weekend."</p>
+                        <a href="#" style="font-size: 0.85rem; color: var(--leaf-green); font-weight: 700; display: inline-block; margin-top: 8px;">View 2 Attached Photos</a>
+                    </div>
+                    <div class="sub-actions">
+                        <button class="btn btn-primary approve-btn" data-target="sub-1" style="background: var(--leaf-green); width: 100%;">Approve</button>
+                        <button class="btn btn-outline" style="border-color: #ccc; color: #666; width: 100%;">Reject / Feedback</button>
+                    </div>
+                </div>
+                
+                <div class="submission-item" id="sub-2">
+                    <div class="sub-img">♻️</div>
+                    <div class="sub-content">
+                        <div style="display: flex; gap: 8px; margin-bottom: 4px;">
+                            <span class="tag waste">Waste</span>
+                            <span style="font-weight: 700; color: var(--amber); font-size: 0.9rem;">+300 XP</span>
+                        </div>
+                        <h3 style="margin-bottom: 4px;">Cafeteria Waste Audit</h3>
+                        <p style="font-size: 0.9rem; color: #555; margin-bottom: 8px;"><strong>Submitted by:</strong> GreenLeaf HS (Mike T.)</p>
+                        <p style="font-size: 0.9rem; background: var(--cream); padding: 8px; border-radius: 4px; font-style: italic;">"Sorted 3 bags of trash. Found 40% was compostable food waste. Data spreadsheet attached."</p>
+                        <a href="#" style="font-size: 0.85rem; color: var(--leaf-green); font-weight: 700; display: inline-block; margin-top: 8px;">View Spreadsheet & Photos</a>
+                    </div>
+                    <div class="sub-actions">
+                        <button class="btn btn-primary approve-btn" data-target="sub-2" style="background: var(--leaf-green); width: 100%;">Approve</button>
+                        <button class="btn btn-outline" style="border-color: #ccc; color: #666; width: 100%;">Reject / Feedback</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Quick Actions -->
+            <div class="panel reveal" style="transition-delay: 0.3s;">
+                <h2>Quick Actions</h2>
+                <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+                    <a href="#" class="btn btn-outline" style="border-color: var(--pine-green); color: var(--pine-green);">+ Create Custom Quest</a>
+                    <a href="#" class="btn btn-outline" style="border-color: var(--pine-green); color: var(--pine-green);">📢 Post Class Announcement</a>
+                    <a href="#" class="btn btn-outline" style="border-color: var(--pine-green); color: var(--pine-green);">📥 Export Data (CSV)</a>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-bottom" style="border:none;">
+                &copy; 2024 Canopy Education Inc. Educator Portal.
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        // Simple mock for approving submissions
+        document.querySelectorAll('.approve-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const targetId = this.getAttribute('data-target');
+                const item = document.getElementById(targetId);
+                
+                this.innerHTML = 'Approved! ✓';
+                this.style.pointerEvents = 'none';
+                
+                // Hide after short delay to simulate it leaving the queue
+                setTimeout(() => {
+                    item.style.transition = 'opacity 0.5s, transform 0.5s, height 0.5s, margin 0.5s, padding 0.5s';
+                    item.style.opacity = '0';
+                    item.style.transform = 'translateX(50px)';
+                    
+                    setTimeout(() => {
+                        item.style.height = '0';
+                        item.style.margin = '0';
+                        item.style.padding = '0';
+                        item.style.border = 'none';
+                        item.style.overflow = 'hidden';
+                        
+                        // Update badge counter mock
+                        const badge = document.querySelector('.menu-list a span[style*="var(--coral)"]');
+                        if(badge) {
+                            let count = parseInt(badge.textContent);
+                            if(count > 1) {
+                                badge.textContent = count - 1;
+                            } else {
+                                badge.style.display = 'none';
+                            }
+                        }
+                    }, 500);
+                }, 1000);
+            });
+        });
+    </script>
+</body>
+</html>

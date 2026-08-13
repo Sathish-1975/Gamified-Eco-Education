@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Canopy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400..800&family=Manrope:wght@400..800&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--cream);
+            overflow: hidden;
+        }
+
+        .auth-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            width: 100%;
+            max-width: 1000px;
+            background: white;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+            margin: 24px;
+        }
+
+        .auth-form-wrapper {
+            padding: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .auth-branding {
+            background: linear-gradient(135deg, var(--leaf-green), var(--pine-green));
+            padding: 60px;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .auth-branding::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.1) 0%, transparent 70%);
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--pine-green);
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid var(--cream);
+            border-radius: var(--radius-sm);
+            font-family: var(--font-body);
+            font-size: 1rem;
+            transition: all 0.3s;
+            outline: none;
+        }
+
+        .form-group input:focus {
+            border-color: var(--leaf-green);
+            box-shadow: 0 0 0 4px rgba(76, 175, 107, 0.1);
+        }
+
+        .auth-title {
+            font-size: 2.5rem;
+            margin-bottom: 8px;
+        }
+        
+        .auth-subtitle {
+            color: #666;
+            margin-bottom: 32px;
+        }
+
+        @media (max-width: 768px) {
+            .auth-container { grid-template-columns: 1fr; max-width: 500px; }
+            .auth-branding { display: none; }
+            .auth-form-wrapper { padding: 40px 24px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="auth-container reveal active">
+        <!-- Form Side -->
+        <div class="auth-form-wrapper">
+            <a href="index.html" class="logo" style="margin-bottom: 40px;">
+                <svg class="logo-ring" viewBox="0 0 100 100" aria-hidden="true">
+                    <circle cx="50" cy="50" r="40" fill="none" stroke="var(--leaf-green)" stroke-width="8" />
+                    <circle cx="50" cy="50" r="25" fill="none" stroke="var(--amber)" stroke-width="8" />
+                </svg>
+                Canopy
+            </a>
+
+            <h1 class="auth-title">Welcome back</h1>
+            <p class="auth-subtitle">Log in to your squad and check your progress.</p>
+
+            <form action="student-dashboard.html">
+                <div class="form-group">
+                    <label for="email">Email or Username</label>
+                    <input type="text" id="email" placeholder="sarah.j@oakridge.edu" required>
+                </div>
+                
+                <div class="form-group">
+                    <div style="display: flex; justify-content: space-between; align-items: baseline;">
+                        <label for="password">Password</label>
+                        <a href="#" style="font-size: 0.85rem; color: var(--leaf-green); font-weight: 700;">Forgot Password?</a>
+                    </div>
+                    <input type="password" id="password" placeholder="••••••••" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 16px;">Log In</button>
+            </form>
+
+            <p style="text-align: center; margin-top: 32px; font-size: 0.95rem;">
+                Don't have a squad yet? <a href="signup.html" style="color: var(--leaf-green); font-weight: 700;">Sign up</a>
+            </p>
+        </div>
+
+        <!-- Branding Side -->
+        <div class="auth-branding">
+            <div style="z-index: 2; position: relative;">
+                <div class="growth-ring-wrapper" style="width: 200px; margin: 0 auto 32px;">
+                    <svg viewBox="0 0 200 200">
+                        <circle cx="100" cy="100" r="80" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="12" />
+                        <circle cx="100" cy="100" r="80" fill="none" stroke="var(--amber)" stroke-width="12" stroke-dasharray="502" stroke-dashoffset="150" stroke-linecap="round" />
+                        
+                        <circle cx="100" cy="100" r="50" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="12" />
+                        <circle cx="100" cy="100" r="50" fill="none" stroke="white" stroke-width="12" stroke-dasharray="314" stroke-dashoffset="100" stroke-linecap="round" />
+                    </svg>
+                    <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 3rem;">🌱</div>
+                </div>
+                <h2 style="color: white; font-size: 2rem; margin-bottom: 16px;">Your impact matters.</h2>
+                <p style="font-size: 1.1rem; opacity: 0.9; max-width: 300px; margin: 0 auto;">Join thousands of students competing to protect the planet.</p>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
