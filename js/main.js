@@ -139,3 +139,228 @@ if (mobileBtn && navLinks) {
         }
     });
 }
+
+// ==========================================
+// NOTIFICATIONS SYSTEM
+// ==========================================
+class NotificationSystem {
+    constructor() {
+        this.notifications = [
+            { id: 1, type: 'xp', title: 'XP Gained!', text: 'You earned +500 XP for Native Pollinator Garden.', time: 'Just now', read: false, icon: '🌟', class: 'xp' },
+            { id: 2, type: 'quest-app', title: 'Quest Approved', text: 'Mr. Chen approved your Campus Clean-up proof.', time: '2h ago', read: false, icon: '✓', class: 'quest-app' },
+            { id: 3, type: 'squad', title: 'Cheer Received', text: 'Mike T. cheered your squad post.', time: '5h ago', read: false, icon: '💬', class: 'squad' },
+            { id: 4, type: 'badge', title: 'New Badge Unlocked!', text: 'Zero Waste Hero added to your trophy case.', time: 'Yesterday', read: true, icon: '🏆', class: 'badge' },
+            { id: 5, type: 'streak', title: 'Streak Milestone!', text: '7-day action streak! Keep it burning.', time: 'Yesterday', read: true, icon: '🔥', class: 'streak' }
+        ];
+        this.init();
+    }
+
+    init() {
+        // Inject Bell into Nav
+        const navLinks = document.querySelector('.nav-links');
+        if (navLinks) {
+            const bellHTML = `
+                <div class="nav-bell-wrapper" id="notifBellWrapper">
+                    <button class="nav-bell-btn" id="notifBellBtn" aria-label="Notifications">
+                        🔔
+                        <span class="nav-bell-badge" id="notifBadge"></span>
+                    </button>
+                </div>
+            `;
+            navLinks.insertAdjacentHTML('afterbegin', bellHTML);
+        }
+
+        // Inject Dropdown & Toast Container into Body
+        const dropdownHTML = `
+            <div class="notif-dropdown" id="notifDropdown">
+                <div class="notif-header">
+                    <h3>Notifications</h3>
+                    <div class="notif-actions">
+                        <button class="notif-action-btn" id="notifMarkRead">Mark all read</button>
+                        <button class="notif-action-btn" id="notifSettingsBtn">⚙️</button>
+                    </div>
+                </div>
+                
+                <div class="notif-settings" id="notifSettingsPanel">
+                    <div class="setting-row">
+                        <span class="setting-label">Email Digest</span>
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="setting-row">
+                        <span class="setting-label">Squad Activity</span>
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="setting-row">
+                        <span class="setting-label">Quest Updates</span>
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <button class="btn btn-outline" style="width: 100%; margin-top: 12px; padding: 6px; font-size: 0.85rem;" id="notifClearAll">Clear All Notifications</button>
+                </div>
+
+                <div class="notif-list" id="notifList"></div>
+            </div>
+            
+            <div class="toast-container" id="toastContainer"></div>
+        `;
+        document.body.insertAdjacentHTML('beforeend', dropdownHTML);
+
+        this.cacheDOM();
+        this.bindEvents();
+        this.renderList();
+    }
+
+    cacheDOM() {
+        this.bellBtn = document.getElementById('notifBellBtn');
+        this.badge = document.getElementById('notifBadge');
+        this.dropdown = document.getElementById('notifDropdown');
+        this.list = document.getElementById('notifList');
+        this.markReadBtn = document.getElementById('notifMarkRead');
+        this.settingsBtn = document.getElementById('notifSettingsBtn');
+        this.settingsPanel = document.getElementById('notifSettingsPanel');
+        this.clearAllBtn = document.getElementById('notifClearAll');
+        this.toastContainer = document.getElementById('toastContainer');
+    }
+
+    bindEvents() {
+        if(this.bellBtn) {
+            this.bellBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                this.dropdown.classList.toggle('active');
+            });
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', (e) => {
+            if (this.dropdown && this.dropdown.classList.contains('active') && !this.dropdown.contains(e.target) && !this.bellBtn.contains(e.target)) {
+                this.dropdown.classList.remove('active');
+                this.settingsPanel.classList.remove('active');
+            }
+        });
+
+        if(this.markReadBtn) {
+            this.markReadBtn.addEventListener('click', () => {
+                this.notifications.forEach(n => n.read = true);
+                this.renderList();
+            });
+        }
+
+        if(this.settingsBtn) {
+            this.settingsBtn.addEventListener('click', () => {
+                this.settingsPanel.classList.toggle('active');
+            });
+        }
+
+        if(this.clearAllBtn) {
+            this.clearAllBtn.addEventListener('click', () => {
+                this.notifications = [];
+                this.renderList();
+            });
+        }
+
+        // Intercept specific global buttons to mock toast trigger
+        document.body.addEventListener('click', (e) => {
+            // Quest submit button
+            if (e.target.id === 'submitBtn') {
+                setTimeout(() => {
+                    this.showToast('Quest Submitted', 'Your proof was sent to Mr. Chen for approval.', 'quest-app', '✓');
+                }, 500);
+            }
+            // Squad cheer post button
+            if (e.target.id === 'sendBtn') {
+                this.showToast('Cheer Posted', 'Your message is now on the squad wall.', 'squad', '💬');
+            }
+        });
+    }
+
+    renderList() {
+        if(!this.list) return;
+        
+        this.list.innerHTML = '';
+        let unreadCount = 0;
+
+        if (this.notifications.length === 0) {
+            this.list.innerHTML = `
+                <div class="notif-empty">
+                    <div class="notif-empty-icon">🍃</div>
+                    <p>All caught up!</p>
+                    <p style="font-size: 0.85rem;">No new notifications right now.</p>
+                </div>
+            `;
+        } else {
+            this.notifications.forEach(notif => {
+                if (!notif.read) unreadCount++;
+                const item = document.createElement('div');
+                item.className = `notif-item ${notif.read ? '' : 'unread'}`;
+                item.innerHTML = `
+                    <div class="notif-icon ${notif.class}">${notif.icon}</div>
+                    <div class="notif-content">
+                        <p><strong>${notif.title}</strong><br>${notif.text}</p>
+                        <div class="notif-time">${notif.time}</div>
+                    </div>
+                `;
+                
+                // Click to mark individual as read
+                item.addEventListener('click', () => {
+                    if(!notif.read) {
+                        notif.read = true;
+                        this.renderList();
+                    }
+                });
+                
+                this.list.appendChild(item);
+            });
+        }
+
+        this.updateBadge(unreadCount);
+    }
+
+    updateBadge(count) {
+        if(!this.badge) return;
+        if (count > 0) {
+            this.badge.textContent = count > 9 ? '9+' : count;
+            this.badge.classList.remove('hidden');
+        } else {
+            this.badge.classList.add('hidden');
+        }
+    }
+
+    showToast(title, text, typeClass, icon) {
+        if(!this.toastContainer) return;
+        
+        const toast = document.createElement('div');
+        toast.className = 'toast';
+        toast.innerHTML = `
+            <div class="toast-icon ${typeClass}">${icon}</div>
+            <div class="toast-content">
+                <p><strong>${title}</strong></p>
+                <p style="font-size: 0.8rem; color: #666; margin-top: 2px;">${text}</p>
+            </div>
+        `;
+        
+        this.toastContainer.appendChild(toast);
+        
+        // Trigger reflow to animate
+        setTimeout(() => {
+            toast.classList.add('show');
+        }, 10);
+        
+        // Auto dismiss
+        setTimeout(() => {
+            toast.classList.remove('show');
+            setTimeout(() => toast.remove(), 400); // Wait for transition
+        }, 4000);
+    }
+}
+
+// Initialize directly since main.js is at the bottom of the body
+new NotificationSystem();
+
