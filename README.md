@@ -2,6 +2,8 @@
 
 > Grow your rank, not just your grade.
 
+**🌍 Live Demo:** [https://gamified-eco-education-omega.vercel.app/](https://gamified-eco-education-omega.vercel.app/)
+
 Canopy is a gamified environmental education platform designed for schools and colleges. It empowers students to form "Squads", complete real eco-missions, and track their impact through an engaging, game-like interface. 
 
 This repository contains the complete Vanilla HTML/CSS/JS frontend mockup for the platform.
@@ -42,3 +44,15 @@ Running a local server ensures that all shared assets (like CSS and JS) link cor
 
 **Direct File Access**
 Alternatively, you can navigate to the project directory and double-click `index.html` to open it directly in your browser.
+
+## 🌐 Deployment (Vercel)
+
+This project can be easily deployed to Vercel since it is a static site.
+
+1. Push your code to a GitHub repository.
+2. Go to [Vercel](https://vercel.com/) and click **Add New** -> **Project**.
+3. Import your GitHub repository.
+4. In the "Configure Project" screen:
+   - **Framework Preset**: Select `Other` (or leave as default).
+   - **Root Directory**: Select the directory containing your `index.html` (e.g., the root directory).
+5. Click **Deploy**. Vercel will automatically host your static HTML/CSS/JS files!
