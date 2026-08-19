@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile & Settings - Canopy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400..800&family=Manrope:wght@400..800&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .profile-layout {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 32px;
+            margin-top: 40px;
+            margin-bottom: 80px;
+        }
+
+        /* Profile Nav (Sidebar) */
+        .profile-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .profile-nav-btn {
+            background: none;
+            border: none;
+            text-align: left;
+            padding: 16px 24px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            font-family: var(--font-body);
+            color: #666;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .profile-nav-btn:hover {
+            background: rgba(11, 61, 46, 0.05);
+            color: var(--pine-green);
+        }
+
+        .profile-nav-btn.active {
+            background: var(--pine-green);
+            color: white;
+        }
+
+        /* Tab Content */
+        .tab-content {
+            display: none;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.3s, transform 0.3s;
+        }
+
+        .tab-content.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .panel {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 32px;
+        }
+
+        .panel h2 {
+            font-size: 1.8rem;
+            margin-bottom: 24px;
+            border-bottom: 2px solid var(--cream);
+            padding-bottom: 12px;
+        }
+
+        /* Profile Header */
+        .profile-header {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .profile-avatar-wrap {
+            position: relative;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .profile-avatar-edit-overlay {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background: white;
+            border-radius: 50%;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: var(--shadow-sm);
+            border: 2px solid var(--cream);
+            color: var(--pine-green);
+            transition: transform 0.2s;
+        }
+
+        .profile-avatar-wrap:hover .profile-avatar-edit-overlay {
+            transform: scale(1.1);
+            color: var(--leaf-green);
+        }
+
+        .inline-edit-wrap {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .inline-edit-input {
+            font-size: 2rem;
+            font-family: var(--font-headline);
+            font-weight: 700;
+            color: var(--pine-green);
+            border: 2px dashed transparent;
+            background: transparent;
+            padding: 4px 8px;
+            border-radius: var(--radius-sm);
+            width: 100%;
+            max-width: 300px;
+        }
+
+        .inline-edit-input:focus {
+            outline: none;
+            border-color: var(--leaf-green);
+            background: rgba(76, 175, 107, 0.05);
+        }
+
+        .edit-icon {
+            color: #999;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .edit-icon:hover { color: var(--leaf-green); }
+
+        /* Impact Summary */
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-top: 24px;
+            margin-bottom: 24px;
+        }
+
+        .impact-card {
+            background: var(--cream);
+            padding: 24px;
+            border-radius: var(--radius-md);
+            text-align: center;
+        }
+
+        .impact-val {
+            font-family: var(--font-mono);
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--pine-green);
+        }
+
+        .impact-label {
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 4px;
+        }
+
+        /* Badge Highlights */
+        .badge-slot {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: var(--cream);
+            border: 2px dashed #ccc;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .badge-slot:hover {
+            border-color: var(--amber);
+            background: rgba(244, 163, 0, 0.1);
+        }
+
+        .badge-slot.filled {
+            border: 2px solid var(--amber);
+            background: rgba(244, 163, 0, 0.1);
+        }
+
+        /* Form elements */
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 700;
+            color: var(--pine-green);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid var(--cream);
+            border-radius: var(--radius-sm);
+            font-family: var(--font-body);
+            font-size: 1rem;
+            transition: border-color 0.2s;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--leaf-green);
+        }
+
+        /* Toggles */
+        .toggle-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--cream);
+        }
+
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 28px;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 20px;
+            width: 20px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider { background-color: var(--leaf-green); }
+        input:checked + .slider:before { transform: translateX(22px); }
+
+        /* Danger Zone */
+        .danger-zone {
+            border: 2px solid var(--coral);
+            border-radius: var(--radius-md);
+            padding: 24px;
+            background: rgba(255, 107, 87, 0.05);
+        }
+
+        /* Modals */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(11, 61, 46, 0.8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.3s;
+            backdrop-filter: blur(4px);
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal {
+            background: white;
+            padding: 32px;
+            border-radius: var(--radius-lg);
+            width: 100%;
+            max-width: 400px;
+            box-shadow: var(--shadow-lg);
+            transform: translateY(20px);
+            transition: transform 0.3s;
+        }
+
+        .modal-overlay.active .modal { transform: translateY(0); }
+
+        .modal h3 { margin-bottom: 16px; font-size: 1.5rem; }
+        .modal-actions { display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px; }
+
+        /* Avatar grid inside modal */
+        .avatar-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .avatar-option {
+            width: 100%;
+            aspect-ratio: 1;
+            background: var(--cream);
+            border: 2px solid transparent;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .avatar-option:hover { transform: scale(1.1); }
+        .avatar-option.selected { border-color: var(--leaf-green); background: rgba(76, 175, 107, 0.1); }
+
+        /* Reused Interest Pills */
+        .pill-grid { display: flex; flex-wrap: wrap; gap: 12px; }
+        .interest-pill {
+            background: var(--cream);
+            border: 2px solid transparent;
+            padding: 8px 16px;
+            border-radius: var(--radius-full);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            user-select: none;
+        }
+        .interest-pill.selected { background: var(--pine-green); color: white; }
+
+        @media (max-width: 768px) {
+            .profile-layout {
+                grid-template-columns: 1fr;
+            }
+            .profile-nav {
+                flex-direction: row;
+                overflow-x: auto;
+                padding-bottom: 16px;
+                -ms-overflow-style: none;
+                scrollbar-width: none;
+            }
+            .profile-nav::-webkit-scrollbar { display: none; }
+            .profile-nav-btn { white-space: nowrap; padding: 12px 16px; }
+            .profile-header { flex-direction: column; text-align: center; }
+            .impact-grid { grid-template-columns: 1fr; }
+            .inline-edit-wrap { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <div class="container nav-content">
+            <a href="index.html" class="logo" aria-label="Canopy Home">
+                <svg class="logo-ring" viewBox="0 0 100 100" aria-hidden="true">
+                    <circle cx="50" cy="50" r="40" fill="none" stroke="var(--leaf-green)" stroke-width="8" />
+                    <circle cx="50" cy="50" r="25" fill="none" stroke="var(--amber)" stroke-width="8" />
+                </svg>
+                Canopy
+            </a>
+            <div class="nav-links">
+                <a href="student-dashboard.html">Dashboard</a>
+                <a href="index.html#quests">Quests</a>
+                <a href="leaderboard.html">Leaderboard</a>
+                <a href="profile.html" class="active">Profile</a>
+                <a href="#" class="btn btn-secondary" style="color:var(--cream); padding: 8px 24px;">Logout</a>
+            </div>
+            <button class="mobile-menu-btn" aria-label="Toggle navigation menu">☰</button>
+        </div>
+    </nav>
+
+    <div class="container profile-layout">
+        
+        <!-- SIDEBAR NAV -->
+        <aside class="profile-nav">
+            <button class="profile-nav-btn active" data-target="tab-profile">👤 Profile</button>
+            <button class="profile-nav-btn" data-target="tab-account">⚙️ Account Settings</button>
+            <button class="profile-nav-btn" data-target="tab-notifications">🔔 Notifications</button>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main>
+            <!-- PROFILE TAB -->
+            <div class="tab-content active" id="tab-profile">
+                
+                <div class="panel profile-header reveal">
+                    <div class="profile-avatar-wrap" onclick="openModal('avatarModal')">
+                        <svg viewBox="0 0 150 150" aria-hidden="true" class="growth-ring-wrapper" style="width: 120px; height: 120px;">
+                            <circle cx="75" cy="75" r="65" fill="none" stroke="var(--cream)" stroke-width="8" />
+                            <circle cx="75" cy="75" r="65" class="ring-fill level-1" stroke="var(--leaf-green)" stroke-width="8" stroke-dasharray="408" stroke-dashoffset="100" stroke-linecap="round"/>
+                        </svg>
+                        <div class="avatar-emoji" aria-hidden="true" id="currentAvatar">👩‍🔬</div>
+                        <div class="profile-avatar-edit-overlay">✎</div>
+                    </div>
+                    
+                    <div style="flex-grow: 1;">
+                        <div class="inline-edit-wrap">
+                            <input type="text" class="inline-edit-input" id="profileName" value="Sarah Jenkins">
+                            <span class="edit-icon" onclick="document.getElementById('profileName').focus()">✎</span>
+                        </div>
+                        <p style="color: #666; font-size: 1rem; margin-bottom: 8px;">
+                            <span style="font-weight: 700; color: var(--amber);">🦅 EcoWarriors</span> • Oakridge High
+                        </p>
+                        <p style="color: #999; font-size: 0.8rem;">Joined: September 2023</p>
+                    </div>
+
+                    <div style="text-align: right;">
+                        <div style="font-family: var(--font-mono); font-weight: 700; color: var(--leaf-green); font-size: 1.5rem;">Level 12</div>
+                        <div style="font-family: var(--font-mono); font-weight: 700; color: var(--pine-green); font-size: 1.1rem; margin-top: 4px;">4,250 XP</div>
+                    </div>
+                </div>
+
+                <div class="panel reveal" style="transition-delay: 0.1s;">
+                    <h2>Impact Summary</h2>
+                    <p style="color: #666;">Your real-world environmental impact translated from completed quests.</p>
+                    
+                    <div class="impact-grid">
+                        <div class="impact-card">
+                            <div class="impact-val">12<span style="font-size: 1.2rem;">kg</span></div>
+                            <div class="impact-label">Waste Diverted</div>
+                        </div>
+                        <div class="impact-card">
+                            <div class="impact-val">8</div>
+                            <div class="impact-label">Trees Planted</div>
+                        </div>
+                        <div class="impact-card">
+                            <div class="impact-val">34</div>
+                            <div class="impact-label">Quests Completed</div>
+                        </div>
+                    </div>
+                    
+                    <div style="text-align: right;">
+                        <button class="btn btn-secondary" id="shareImpactBtn" style="padding: 8px 16px;">🔗 Copy & Share Impact</button>
+                    </div>
+                </div>
+
+                <div class="panel reveal" style="transition-delay: 0.2s;">
+                    <div style="display: flex; justify-content: space-between; align-items: baseline;">
+                        <h2>Featured Badges</h2>
+                        <a href="badges.html" style="font-size: 0.9rem; font-weight: 700; color: var(--leaf-green);">View Trophy Case</a>
+                    </div>
+                    <p style="color: #666; margin-bottom: 16px;">Pick 3 badges to highlight on your profile.</p>
+                    
+                    <div style="display: flex; gap: 16px;">
+                        <div class="badge-slot filled">☀️</div>
+                        <div class="badge-slot filled">🌱</div>
+                        <div class="badge-slot">➕</div>
+                    </div>
+                </div>
+
+                <div class="panel reveal" style="transition-delay: 0.3s;">
+                    <h2>Interests</h2>
+                    <p style="color: #666; margin-bottom: 16px;">Update your interests to get better quest suggestions.</p>
+                    <div class="pill-grid">
+                        <div class="interest-pill selected">♻️ Recycling & Waste</div>
+                        <div class="interest-pill">💧 Water Conservation</div>
+                        <div class="interest-pill selected">⚡ Energy Efficiency</div>
+                        <div class="interest-pill selected">🌳 Tree Planting</div>
+                        <div class="interest-pill">🐦 Wildlife Habitat</div>
+                        <div class="interest-pill">👕 Sustainable Fashion</div>
+                        <div class="interest-pill">🍅 Composting</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ACCOUNT SETTINGS TAB -->
+            <div class="tab-content" id="tab-account">
+                <div class="panel">
+                    <h2>Account Details</h2>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" class="form-input" value="sarah.jenkins@student.oakridge.edu">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Change Password</label>
+                        <input type="password" class="form-input" placeholder="New password" style="margin-bottom: 8px;">
+                        <input type="password" class="form-input" placeholder="Confirm new password">
+                    </div>
+                    
+                    <button class="btn btn-primary">Save Changes</button>
+                </div>
+
+                <div class="panel">
+                    <h2>Linked Squad</h2>
+                    <div style="display: flex; justify-content: space-between; align-items: center; border: 2px solid var(--cream); padding: 16px; border-radius: var(--radius-md);">
+                        <div style="display: flex; align-items: center; gap: 12px;">
+                            <div style="font-size: 2rem;">🦅</div>
+                            <div>
+                                <h4 style="font-size: 1.1rem; margin-bottom: 2px;">EcoWarriors</h4>
+                                <p style="font-size: 0.8rem; color: #666;">Oakridge High • Joined Sep 2023</p>
+                            </div>
+                        </div>
+                        <button class="btn btn-outline" onclick="openModal('leaveSquadModal')" style="color: var(--coral); border-color: var(--coral);">Leave Squad</button>
+                    </div>
+                </div>
+
+                <div class="panel danger-zone">
+                    <h2 style="color: var(--coral); border-bottom-color: rgba(255, 107, 87, 0.2);">Danger Zone</h2>
+                    <p style="color: #666; margin-bottom: 16px;">Once you delete your account, there is no going back. All XP, badges, and history will be lost.</p>
+                    <button class="btn btn-primary" onclick="openModal('deleteAccountModal')" style="background: var(--coral); border-color: var(--coral);">Delete Account</button>
+                </div>
+            </div>
+
+            <!-- NOTIFICATIONS TAB -->
+            <div class="tab-content" id="tab-notifications">
+                <div class="panel">
+                    <h2>Notification Preferences</h2>
+                    <p style="color: #666; margin-bottom: 24px;">Manage how Canopy sends you updates.</p>
+                    
+                    <div class="toggle-row">
+                        <div>
+                            <div style="font-weight: 700; color: var(--pine-green);">Quest Updates</div>
+                            <div style="font-size: 0.9rem; color: #666;">Approvals, rejections, and reminders</div>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="toggle-row">
+                        <div>
+                            <div style="font-weight: 700; color: var(--pine-green);">Squad Activity</div>
+                            <div style="font-size: 0.9rem; color: #666;">When members complete quests or level up</div>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="toggle-row">
+                        <div>
+                            <div style="font-weight: 700; color: var(--pine-green);">Leaderboard Changes</div>
+                            <div style="font-size: 0.9rem; color: #666;">When your rank goes up or down</div>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="toggle-row" style="border-bottom: none;">
+                        <div>
+                            <div style="font-weight: 700; color: var(--pine-green);">Weekly Summary</div>
+                            <div style="font-size: 0.9rem; color: #666;">Email digest of your impact</div>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="logo footer-logo">
+                        <svg class="logo-ring" viewBox="0 0 100 100" style="width: 24px; height: 24px;" aria-hidden="true">
+                            <circle cx="50" cy="50" r="40" fill="none" stroke="var(--bright-leaf)" stroke-width="8" />
+                            <circle cx="50" cy="50" r="25" fill="none" stroke="var(--amber)" stroke-width="8" />
+                        </svg>
+                        Canopy
+                    </div>
+                    <p style="color: #A0B2AC; max-width: 300px; margin-top: 16px;">Gamified environmental education platform turning students into climate leaders.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Platform</h4>
+                    <ul>
+                        <li><a href="student-dashboard.html">Student Dashboard</a></li>
+                        <li><a href="index.html#quests">Mission Library</a></li>
+                        <li><a href="leaderboard.html">Leaderboards</a></li>
+                        <li><a href="badges.html">Badges</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Impact Report</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">COPPA Compliance</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2024 Canopy Education Inc. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODALS -->
+    
+    <!-- Avatar Modal -->
+    <div class="modal-overlay" id="avatarModal">
+        <div class="modal">
+            <h3>Choose Avatar</h3>
+            <div class="avatar-grid">
+                <div class="avatar-option">🦊</div>
+                <div class="avatar-option">🐸</div>
+                <div class="avatar-option">🦉</div>
+                <div class="avatar-option">🦋</div>
+                <div class="avatar-option selected">👩‍🔬</div>
+                <div class="avatar-option">🌲</div>
+                <div class="avatar-option">🍄</div>
+                <div class="avatar-option">🌊</div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-outline" onclick="closeModal('avatarModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="saveAvatar()">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Leave Squad Modal -->
+    <div class="modal-overlay" id="leaveSquadModal">
+        <div class="modal">
+            <h3>Leave Squad?</h3>
+            <p style="color: #666;">Are you sure you want to leave <strong>EcoWarriors</strong>? You will lose access to co-op quests and the squad chat.</p>
+            <div class="modal-actions">
+                <button class="btn btn-outline" onclick="closeModal('leaveSquadModal')">Cancel</button>
+                <button class="btn btn-primary" style="background: var(--coral); border-color: var(--coral);" onclick="closeModal('leaveSquadModal')">Leave</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Account Modal -->
+    <div class="modal-overlay" id="deleteAccountModal">
+        <div class="modal">
+            <h3 style="color: var(--coral);">Delete Account</h3>
+            <p style="color: #666; margin-bottom: 16px;">This action is permanent and cannot be undone.</p>
+            <input type="text" class="form-input" placeholder="Type DELETE to confirm">
+            <div class="modal-actions">
+                <button class="btn btn-outline" onclick="closeModal('deleteAccountModal')">Cancel</button>
+                <button class="btn btn-primary" style="background: var(--coral); border-color: var(--coral);" onclick="closeModal('deleteAccountModal')">Permanently Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+        // Tab Switching Logic
+        document.querySelectorAll('.profile-nav-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active classes
+                document.querySelectorAll('.profile-nav-btn').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+                
+                // Add active classes
+                btn.classList.add('active');
+                document.getElementById(btn.dataset.target).classList.add('active');
+            });
+        });
+
+        // Modals
+        function openModal(id) {
+            document.getElementById(id).classList.add('active');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('active');
+        }
+
+        // Close modal on outside click
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal-overlay')) {
+                event.target.classList.remove('active');
+            }
+        }
+
+        // Avatar Selection
+        document.querySelectorAll('#avatarModal .avatar-option').forEach(opt => {
+            opt.addEventListener('click', () => {
+                document.querySelectorAll('#avatarModal .avatar-option').forEach(o => o.classList.remove('selected'));
+                opt.classList.add('selected');
+            });
+        });
+
+        function saveAvatar() {
+            const selected = document.querySelector('#avatarModal .avatar-option.selected').textContent;
+            document.getElementById('currentAvatar').textContent = selected;
+            closeModal('avatarModal');
+        }
+
+        // Interest Pills Toggle
+        document.querySelectorAll('.interest-pill').forEach(pill => {
+            pill.addEventListener('click', () => {
+                pill.classList.toggle('selected');
+                // Could save to localStorage here
+            });
+        });
+
+        // Mock Clipboard Copy
+        document.getElementById('shareImpactBtn').addEventListener('click', function() {
+            const textToCopy = "I've diverted 12kg of waste, planted 8 trees, and completed 34 quests on Canopy! 🌳 Join me!";
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                const originalText = this.textContent;
+                this.textContent = "✅ Copied to clipboard!";
+                this.style.background = "var(--leaf-green)";
+                this.style.borderColor = "var(--leaf-green)";
+                setTimeout(() => {
+                    this.textContent = originalText;
+                    this.style.background = "";
+                    this.style.borderColor = "";
+                }, 2000);
+            });
+        });
+    </script>
+</body>
+</html>

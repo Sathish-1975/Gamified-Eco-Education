@@ -1,0 +1,17 @@
+0000000000000000000000000000000000000000 509552eb0166b645d26203482a6d6af6963e8082 Sathish <phenomena474@gmail.com> 1786605058 +0530	commit (initial): Initial commit: Added Canopy landing page
+509552eb0166b645d26203482a6d6af6963e8082 0000000000000000000000000000000000000000 Sathish <phenomena474@gmail.com> 1786605206 +0530	Branch: renamed refs/heads/main to refs/heads/main
+509552eb0166b645d26203482a6d6af6963e8082 509552eb0166b645d26203482a6d6af6963e8082 Sathish <phenomena474@gmail.com> 1786605206 +0530	Branch: renamed refs/heads/main to refs/heads/main
+509552eb0166b645d26203482a6d6af6963e8082 8c1e3cfcd1d847b8e0e7cb98630d168fbc106e39 Sathish <phenomena474@gmail.com> 1786605667 +0530	commit: Added Readme.md
+8c1e3cfcd1d847b8e0e7cb98630d168fbc106e39 376f99e9dfdfa20b8ad3e6e6ab69e31aa933a46c Sathish <phenomena474@gmail.com> 1786612296 +0530	commit: add multi-page frontend structure and UI mockups
+376f99e9dfdfa20b8ad3e6e6ab69e31aa933a46c 7858e0370b1e16738f40f5e98761afbf72a0e110 Sathish <phenomena474@gmail.com> 1786613834 +0530	commit: add Squad Hub page and link from dashboard
+7858e0370b1e16738f40f5e98761afbf72a0e110 97f588c8fb925dba2c1420dee237262480be087d Sathish <phenomena474@gmail.com> 1786615154 +0530	commit: Add global Notifications System and toast interactions
+97f588c8fb925dba2c1420dee237262480be087d 1145a904855e78dadb7293faa4d490a5a5a5bcf4 Sathish <phenomena474@gmail.com> 1786615916 +0530	commit: Add Onboarding flow and connect it to signup
+1145a904855e78dadb7293faa4d490a5a5a5bcf4 64bb24b78857b88fb11a13a6c4f2fb5150b037c7 Sathish <phenomena474@gmail.com> 1786616082 +0530	commit: Update README with complete project structure
+64bb24b78857b88fb11a13a6c4f2fb5150b037c7 96de2040d7392d23a2f48144e36e92c04c8f6b44 Sathish <phenomena474@gmail.com> 1787037326 +0530	commit: docs: update README with Vercel deployment link
+96de2040d7392d23a2f48144e36e92c04c8f6b44 4a0bf3e2ae03124738dafd1cf7d8d8ab70397f91 Sathish <phenomena474@gmail.com> 1787037635 +0530	commit: feat: add Profile & Settings page
+4a0bf3e2ae03124738dafd1cf7d8d8ab70397f91 2ab5eee9f824d7fa513e80fd71963fbea7b70a54 Sathish <phenomena474@gmail.com> 1787037976 +0530	commit: feat: add Explore Quests page
+2ab5eee9f824d7fa513e80fd71963fbea7b70a54 67c96bf554a3f0299fdcb956b5ceae57483c7d54 Sathish <phenomena474@gmail.com> 1787131471 +0530	commit: Update frontend with Supabase integration and new features
+67c96bf554a3f0299fdcb956b5ceae57483c7d54 c876775812ce7208df13ce93563c9a9494890016 Sathish <phenomena474@gmail.com> 1787132806 +0530	commit: Fix SyntaxError: Identifier supabase already declared
+c876775812ce7208df13ce93563c9a9494890016 df82e168c3f62084bb17d12d6775ef4c8104ea5c Sathish <phenomena474@gmail.com> 1787133017 +0530	commit: Update README.md with Supabase backend details
+df82e168c3f62084bb17d12d6775ef4c8104ea5c 3a93bf2241c1927c65e0ea67aa39c62fc11389d8 Sathish <phenomena474@gmail.com> 1787164012 +0530	commit: fix(auth): replace incorrect global supabase references with initialized client
+3a93bf2241c1927c65e0ea67aa39c62fc11389d8 71d7919611e153715f066581b75542f7f896d576 Sathish <phenomena474@gmail.com> 1787164063 +0530	commit: fix(auth): correct supabase project URL domain
