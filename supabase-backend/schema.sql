@@ -488,14 +488,14 @@ CREATE OR REPLACE FUNCTION public.handle_new_user()
 RETURNS trigger
 AS $$
 DECLARE
-    role_val user_role;
+    role_val public.user_role;
     display_name_val text;
 BEGIN
 
     role_val :=
         COALESCE(
-            (NEW.raw_user_meta_data->>'role')::user_role,
-            'student'::user_role
+            (NEW.raw_user_meta_data->>'role')::public.user_role,
+            'student'::public.user_role
         );
 
     display_name_val :=
